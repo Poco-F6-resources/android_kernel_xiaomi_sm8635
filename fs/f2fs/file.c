@@ -5101,7 +5101,7 @@ static int f2fs_file_fadvise(struct file *filp, loff_t offset, loff_t len,
 			return -ESPIPE;
 
 		mapping = filp->f_mapping;
-		if (!mapping || len < 0)
+		if (!mapping || len < 0 || offset < 0)
 			return -EINVAL;
 
 		bdi = inode_to_bdi(mapping->host);
